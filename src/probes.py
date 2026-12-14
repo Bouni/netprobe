@@ -99,16 +99,17 @@ class SpeedtestCollector:
                 result = subprocess.getoutput("librespeed-cli --json")
                 self.logger.debug(result)
                 data = json.loads(result)
+                # librespeed-cli reports Mbit/s
                 speeddata = {
-                    "download": data[0]["download"] * 1000 * 1000 * 100,
-                    "upload": data[0]["upload"] * 1000 * 1000 * 100,
+                    "download": data[0]["download"] * 1000 * 1000,
+                    "upload": data[0]["upload"] * 1000 * 1000,
                 }
             self.logger.debug(speeddata)
             self.speedstats = speeddata
         except Exception as e:
             self.logger.error("Error performing speedtest.")
             self.logger.error(e)
-            self.logger.error(f"Raw output of speedtest-go was {result}")
+            self.logger.error(f"Raw output of the speedtest was {result}")
             speeddata = {"download": None, "upload": None}
             self.speedstats = speeddata
         return True
