@@ -32,7 +32,7 @@ class NetworkCollector:
             netdata = {"site": site, "latency": latency, "loss": loss, "jitter": jitter}
             self.logger.debug(netdata)
             self.pingstats.append(netdata)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - a failed probe must not stop the probe thread
             self.logger.error(f"Error pinging {site}")
             self.logger.error(e)
             return False
@@ -55,7 +55,7 @@ class NetworkCollector:
             }
             self.logger.debug(dnsdata)
             self.dnsstats.append(dnsdata)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - a failed probe must not stop the probe thread
             self.logger.error(f"Error performing DNS resolution on {nameserver.name}")
             self.logger.error(e)
             dnsdata = {
@@ -106,7 +106,7 @@ class SpeedtestCollector:
                 }
             self.logger.debug(speeddata)
             self.speedstats = speeddata
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - a failed probe must not stop the probe thread
             self.logger.error("Error performing speedtest.")
             self.logger.error(e)
             self.logger.error(f"Raw output of the speedtest was {result}")
